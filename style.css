@@ -1,0 +1,31 @@
+body{
+    background-color: rgb(184, 163, 146);
+}
+
+h1{
+    color: rgb(66, 119, 168) ;
+    font-size: 45px;
+
+    }
+
+a{
+    color:rgb(243, 241, 238);
+}
+
+.Navigationbar {
+    border-style: solid;
+    
+    background-color: rgb(25, 53, 80);
+
+    display: flex;
+    justify-content: space-around;
+}
+
+.sitetitle{
+    font-family:fantasy;
+    border-style: dotted;
+    border-color: rgb(66, 119, 168) ;
+
+    display: flex;
+    justify-content: space-around;
+}
