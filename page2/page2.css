@@ -1,9 +1,63 @@
 body{
     background-color: rgb(184, 163, 146);
+    font-family: Verdana;
 }
 
 h1{
-    color: rgb(66, 119, 168) ;
-    font-size: 45px;
+     color:rgb(66, 119, 168);
+    font-family:fantasy;
+    border-color: rgb(66, 119, 168) ;
+    font-size: 70px;
 
     }
+
+a{
+    color:rgb(243, 241, 238);
+    font-size:30px;
+}
+
+h2{ 
+    font-size:40px;
+    color:rgb(66, 119, 168);
+    font-family:fantasy;
+
+}
+h3{
+    color:rgb(66, 119, 168);
+    font-family:fantasy;
+    font-size: 30px;
+
+}li{
+    font-size: 15px;
+}
+.sitetitle{
+     border-style: dotted;
+     display:flex;  
+    justify-content:space-evenly;
+    border-color: rgb(66, 119, 168) ;
+
+}
+p{
+    font: size 26px;
+}
+.Navigationbar {
+    border-style: solid;
+    
+    background-color: rgb(25, 53, 80);
+
+    display: flex;
+    justify-content: space-around;
+}
+.Navigationbar :hover{
+    color:aqua;
+    display: flex;
+    justify-content: space-around;
+}
+.centitle{
+    font-size: 50px;
+    display:flex;
+    justify-content: center;
+}
+.itemcenter{
+    
+}
