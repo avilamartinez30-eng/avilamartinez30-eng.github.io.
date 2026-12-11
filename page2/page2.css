@@ -26,6 +26,8 @@ h2{
     font-size:45px;
     color:rgb(66, 119, 168);
     font-family:fantasy;
+    border-style: dotted;
+    border-color:rgb(25, 53, 80) ;
     display: flex;
     justify-content: center;
 
@@ -42,7 +44,8 @@ h3{
     
 }
 .sitetitle{
-     border-style: dotted;
+     border-style: double;
+     border-width: 7px;
      display:flex;  
     justify-content:space-evenly;
     border-color: rgb(66, 119, 168) ;
@@ -72,6 +75,17 @@ p{
 .itemcenter{
     display: flex;
     justify-content: center;
+}
+
+.photolist{
+    display: flex;
+    justify-content: space-evenly;
+}
+.imgcap{
+    border-color: rgb(25, 53, 80);
+    border-style: double;
+    background-color: rgb(66, 119, 168);
+    font-size: 12px;
 }
 
 
