@@ -1,6 +1,7 @@
 body{
     background-color: rgb(184, 163, 146);
     font-family: Verdana;
+    
 }
 
 h1{
@@ -16,19 +17,29 @@ a{
     font-size:30px;
 }
 
+p{
+    display: flex;
+    justify-content: center;
+}
+
 h2{ 
-    font-size:40px;
+    font-size:45px;
     color:rgb(66, 119, 168);
     font-family:fantasy;
+    display: flex;
+    justify-content: center;
 
 }
 h3{
     color:rgb(66, 119, 168);
     font-family:fantasy;
-    font-size: 30px;
+    font-size: 45px;
+    display: flex;
+    justify-content: center;
 
 }li{
     font-size: 15px;
+    
 }
 .sitetitle{
      border-style: dotted;
@@ -59,5 +70,8 @@ p{
     justify-content: center;
 }
 .itemcenter{
-    
+    display: flex;
+    justify-content: center;
 }
+
+
