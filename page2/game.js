@@ -148,5 +148,30 @@ textSize(30);
   text('High score: ' + highScore, width / 2, height / 2 + 190);
 }
 function showGameOver(){
-    
+    fill(255,0,0);
+    textSize(45);
+    text('GAME OVER', width/2,80);
+    fill(0);
+    textSize(28);
+    text('Score:'+floor(score)+'High Score:'+highScore, width/2, 130);
+    textSize(35);
+    text('RESTART',width/2, height/2 +150);
+    textSize(20);
+    text('(or press R)',width/2, height/2 +185);
+}
+function mouseClicked(){
+    if(gameState ==='intro'){
+        startGame();
+    }
+    else if (gameState === 'gameover'&&
+        mouseX>width/2 -75 &&
+        mouse X <width/2 +75&&
+        mouse>height/2 +120 &&
+        mouseY<height/2+160
+    ){startGame()}
+}
+function keyPressed() {
+  if ([LEFT_ARROW, RIGHT_ARROW, UP_ARROW, DOWN_ARROW, 32].includes(keyCode)) {
+    return false;
+  }
 }
