@@ -1,0 +1,152 @@
+let gameState='intro'
+let score=0;
+let highscore=0;
+let treeSpeed=4;
+let player={ x:300, y:150, velX:0, velY:0, maxSpeed:6};
+let trees=[];
+function setup();{
+createCanvas(600,600)
+textAlign(CENTER);
+let saved = getItem('skiHighScore');
+let (saved !==null){
+    highscore = saved;
+
+}
+makeTrees();
+}
+
+
+function draw(){
+    background (250);
+    switch (gameState){
+        case 'intro':
+            showIntro();
+            if(keyIsDown(32)){startGame();}
+            break;
+            case 'playing':
+                playGame();
+                break;
+                case 'gameover':
+                    showScene();
+                    showGameOver();
+                    if(keyIsDown(82)){startGame()};
+                        break;
+                    }
+                
+
+
+    }
+    function playGame(){
+        movePlayer();
+        moveTrees();
+        
+        score= score + treeSpeed /10;
+        treeSpeed = min (4+score/200,8);
+        showScene();
+        fill (0);
+        textSize(20);
+        textAlign(LEFT);
+        text('Score:'+ floor(score), 15,30);
+        textAlign(CENTER);
+        checkCrash();
+
+    }
+    function makeTrees(){
+        trees =[];
+        for (let i=0; i<15; i++){
+            trees.push({x: random(width),y:random(700) + 300});
+        }
+        }
+
+    function moveTrees(){
+    for(let i=0); i<trees.length; i++) {
+        trees [i].y-=treeSpeed;
+        if(trees[i].y <=-30){
+            trees[i].y=720;
+            trees[i].x=random(width);
+        
+        }
+    }
+    }
+    function drawTree(tree){
+        fill(20,130,40);
+        noStroke();
+        triangle(tree.x+15,tree.y,tree.x,tree.y+30,tree.x+30,tree.y+30)
+    }
+    function treeHitsPlayer(tree){
+        return(player.x+7>tree.x)&& (player.x -7<tree.x+300)&&
+    (player.y+12>tree.y)&&(player.y-12<tree.y+30;)
+    }
+    function movePlayer() {
+  let targetX = 0;
+  let targetY = 0;
+
+  if(keyIsDown(LEFT_ARROW)){targetX -=player.maxspeed;}
+  if(keyIsDown(RIGHT_ARROW)){targetX -=player.maxspeed;}
+if(keyIsDown(UP_ARROW)){targetX -=player.maxspeed;}
+if(keyIsDown(DOWN_ARROW)){targetX -=player.maxspeed;}
+player.velX=lerp(player.velX, tagetX, 0.25);
+player.velY =lerp(player.velY,targetY, 0.25)
+player.x+=player.velX;
+player.y=constrain(player.y + player.velY, 20, height - 20);
+}
+functio drawSkier(skier){
+    push();
+    translate(skier.x, skier.y);
+    if(abs(skier.velX)>0.1 ||
+abs(skier.velY)>o.1{
+    rotate(atan2(-skier.valX, skier.VelY));
+})
+fill(0);
+noStroke();
+rect(-7,-14,4,28,2);
+rect(3,14,4,28,2);
+pop();
+}
+
+function showScene(){
+    for(let i=0; i<trees.length; i++){
+        drawTree(tree[i]);
+    }
+    drawSkier(player);
+}
+function checkCrash(){
+    let offScreen =player.x>width+20||player.x<-20;
+     let hitTree = trees.some(treeHitsPlayer);
+     if(offScreen || hitTree){
+        gameState = 'gameover'
+        if(floor(score)> highscore){
+            highscore = floor(score);
+            storeItem('skiHighScore,highscore';
+
+            )
+        }
+     }
+}
+function startGame(){
+    makeTrees();
+    player.x = 300;
+    player.y =150;
+    player.velX=0;
+    player.velY =0;
+    score=0;
+    treeSpeed=4;
+    gameState='playing';
+
+}
+function showIntro() {
+  fill(0);
+  textSize(50);
+  text('SKIING GAME', width / 2, height / 3);
+textSize(30);
+  text('Use the arrow keys to move.', width / 2, height / 2);
+  text('Avoid the trees!', width / 2, height / 2 + 60);
+  fill(20, 130, 40);
+  text('Press SPACE or click to start', width / 2, height / 2 + 140);
+  fill(0);
+  textSize(22);
+  text('High score: ' + highScore, width / 2, height / 2 + 190);
+}
+function showGameOver(){
+    
+}
